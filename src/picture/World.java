@@ -8,11 +8,14 @@ public class World implements Drawable {
     private final double width;
     private final double height;
     private final Wall wall;
+    private final Floor floor;
 
     public World(double width,
                  double height,
                  double wallHeight,
-                 Color wallColor) {
+                 Color wallColor,
+                 Color floorColor,
+                 Color baseboardColor) {
         this.width = width;
         this.height = height;
         this.wall = new Wall(
@@ -21,6 +24,14 @@ public class World implements Drawable {
                 width,
                 wallHeight,
                 wallColor
+        );
+        this.floor = new Floor(
+                0,
+                wallHeight,
+                width,
+                height - wallHeight,
+                floorColor,
+                baseboardColor
         );
     }
 
@@ -44,5 +55,6 @@ public class World implements Drawable {
     @Override
     public void draw(Graphics2D g, ScreenConverter sc) {
         wall.draw(g, sc);
+        floor.draw(g, sc);
     }
 }
