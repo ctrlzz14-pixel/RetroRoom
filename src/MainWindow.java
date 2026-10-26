@@ -6,7 +6,7 @@ import picture.World;
 public class MainWindow extends JFrame {
     private static final double WORLD_WIDTH = 1200;
     private static final double WORLD_HEIGHT = 900;
-    private static final double WALL_HEIGHT = 540;
+    private static final double WALL_HEIGHT = 720;
     private static final Color WALL_COLOR = new Color(44, 67, 118);
     private static final Color FLOOR_COLOR = new Color(178, 108, 76);
     private static final Color BASEBOARD_COLOR = new Color(184, 107, 71);

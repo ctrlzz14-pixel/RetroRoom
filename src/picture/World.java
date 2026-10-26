@@ -9,6 +9,7 @@ public class World implements Drawable {
     private final double height;
     private final Wall wall;
     private final Floor floor;
+    private final Bed bed;
 
     public World(double width,
                  double height,
@@ -33,6 +34,12 @@ public class World implements Drawable {
                 floorColor,
                 baseboardColor
         );
+        this.bed = new Bed(
+                width * 0.692,
+                height * 0.686,
+                width * 0.308,
+                height * 0.286
+        );
     }
 
     public double getWidth() {
@@ -56,5 +63,6 @@ public class World implements Drawable {
     public void draw(Graphics2D g, ScreenConverter sc) {
         wall.draw(g, sc);
         floor.draw(g, sc);
+        bed.draw(g, sc);
     }
 }
