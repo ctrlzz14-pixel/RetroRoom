@@ -1,6 +1,8 @@
 package picture;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
+import java.util.List;
 import utils.ScreenConverter;
 import utils.SizeInfo;
 
@@ -11,6 +13,7 @@ public class World implements Drawable {
     private final Floor floor;
     private final Bed bed;
     private final BedsideTable bedsideTable;
+    private final List<Book> books = new ArrayList<>();
 
     public World(double width,
                  double height,
@@ -47,6 +50,25 @@ public class World implements Drawable {
                 width * 0.180,
                 height * 0.300
         );
+        double tableX = bedsideTable.getX();
+        double tableTop = bedsideTable.getTopY();
+        double tableW = bedsideTable.getWidth();
+        double bottomBookHeight = tableW * 0.086;
+        double topBookHeight = tableW * 0.083;
+        books.add(new Book(
+                tableX + tableW * 0.165,
+                tableTop - bottomBookHeight,
+                tableW * 0.383,
+                bottomBookHeight,
+                new Color(185, 197, 248)
+        ));
+        books.add(new Book(
+                tableX + tableW * 0.199,
+                tableTop - bottomBookHeight - topBookHeight,
+                tableW * 0.314,
+                topBookHeight,
+                new Color(43, 77, 149)
+        ));
     }
 
     public double getWidth() {
@@ -71,6 +93,9 @@ public class World implements Drawable {
         wall.draw(g, sc);
         floor.draw(g, sc);
         bedsideTable.draw(g, sc);
+        for (Book b : books) {
+            b.draw(g, sc);
+        }
         bed.draw(g, sc);
     }
 }
