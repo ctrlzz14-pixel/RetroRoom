@@ -14,6 +14,7 @@ public class World implements Drawable {
     private final Bed bed;
     private final BedsideTable bedsideTable;
     private final List<Book> books = new ArrayList<>();
+    private final Plant plant;
 
     public World(double width,
                  double height,
@@ -69,6 +70,14 @@ public class World implements Drawable {
                 topBookHeight,
                 new Color(43, 77, 149)
         ));
+        double plantWidth = tableW * 0.378;
+        double plantHeight = tableW * 0.473;
+        this.plant = new Plant(
+                tableX + tableW * 0.601,
+                tableTop - plantHeight,
+                plantWidth,
+                plantHeight
+        );
     }
 
     public double getWidth() {
@@ -96,6 +105,7 @@ public class World implements Drawable {
         for (Book b : books) {
             b.draw(g, sc);
         }
+        plant.draw(g, sc);
         bed.draw(g, sc);
     }
 }
