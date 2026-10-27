@@ -11,6 +11,7 @@ public class World implements Drawable {
     private final double height;
     private final Wall wall;
     private final Floor floor;
+    private final Window window;
     private final Bed bed;
     private final BedsideTable bedsideTable;
     private final List<Book> books = new ArrayList<>();
@@ -38,6 +39,12 @@ public class World implements Drawable {
                 height - wallHeight,
                 floorColor,
                 baseboardColor
+        );
+        this.window = new Window(
+                width * 0.4945,
+                height * 0.071,
+                width * 0.4696,
+                height * 0.513
         );
         this.bed = new Bed(
                 width * 0.692,
@@ -101,6 +108,7 @@ public class World implements Drawable {
     public void draw(Graphics2D g, ScreenConverter sc) {
         wall.draw(g, sc);
         floor.draw(g, sc);
+        window.draw(g, sc);
         bedsideTable.draw(g, sc);
         for (Book b : books) {
             b.draw(g, sc);
