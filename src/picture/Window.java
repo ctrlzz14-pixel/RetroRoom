@@ -9,20 +9,25 @@ public class Window implements Drawable {
     private final double y;
     private final double w;
     private final double h;
-    private final Color frameColor = new Color(79, 106, 167);
-    private final Color glassColor = new Color(12, 52, 120);
+    private final Color frameColor =
+            new Color(79, 106, 167);
+    private final Color glassColor =
+            new Color(12, 52, 120);
+    private final City city;
 
     public Window(double x, double y, double w, double h) {
         this.x = x;
         this.y = y;
         this.w = w;
         this.h = h;
+        this.city = new City(getGlassSize());
     }
 
     @Override
     public void draw(Graphics2D g, ScreenConverter sc) {
         drawFrame(g, sc);
         drawGlass(g, sc);
+        drawView(g, sc);
         drawDivider(g, sc);
     }
 
@@ -45,6 +50,19 @@ public class Window implements Drawable {
                 sc.x(glass.right()) - sc.x(glass.left()),
                 sc.y(glass.bottom()) - sc.y(glass.top())
         );
+    }
+
+    private void drawView(Graphics2D g, ScreenConverter sc) {
+        SizeInfo glass = getGlassSize();
+        Graphics2D g2d = (Graphics2D) g.create();
+        g2d.clipRect(
+                sc.x(glass.left()),
+                sc.y(glass.top()),
+                sc.x(glass.right()) - sc.x(glass.left()),
+                sc.y(glass.bottom()) - sc.y(glass.top())
+        );
+        city.draw(g2d, sc);
+        g2d.dispose();
     }
 
     private void drawDivider(Graphics2D g, ScreenConverter sc) {
