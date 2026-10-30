@@ -14,13 +14,20 @@ public class Window implements Drawable {
     private final Color glassColor =
             new Color(12, 52, 120);
     private final City city;
+    private final Moon moon;
 
     public Window(double x, double y, double w, double h) {
         this.x = x;
         this.y = y;
         this.w = w;
         this.h = h;
-        this.city = new City(getGlassSize());
+        SizeInfo glass = getGlassSize();
+        this.city = new City(glass);
+        this.moon = new Moon(
+                glass.left() + glass.width() * 0.717,
+                glass.top() + glass.height() * 0.074,
+                glass.width() * 0.180
+        );
     }
 
     @Override
@@ -61,6 +68,7 @@ public class Window implements Drawable {
                 sc.x(glass.right()) - sc.x(glass.left()),
                 sc.y(glass.bottom()) - sc.y(glass.top())
         );
+        moon.draw(g2d, sc);
         city.draw(g2d, sc);
         g2d.dispose();
     }
