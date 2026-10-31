@@ -1,6 +1,9 @@
 package picture;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import utils.ScreenConverter;
 import utils.SizeInfo;
 
@@ -15,6 +18,10 @@ public class Window implements Drawable {
             new Color(12, 52, 120);
     private final City city;
     private final Moon moon;
+    private final List<Star> stars = new ArrayList<>();
+    private static final Random rnd = new Random();
+    private static final double REFERENCE_WIDTH = 501;
+    private static final double REFERENCE_HEIGHT = 405;
 
     public Window(double x, double y, double w, double h) {
         this.x = x;
@@ -28,6 +35,63 @@ public class Window implements Drawable {
                 glass.top() + glass.height() * 0.074,
                 glass.width() * 0.180
         );
+        generateStars();
+    }
+
+    private void generateStars() {
+        stars.clear();
+        addStar(48, 33, 14, true);
+        addStar(187, 157, 14, true);
+        addStar(290, 55, 13, true);
+        addStar(439, 186, 14, true);
+        double[][] positions = {
+                {133, 28, 2.7},
+                {91, 52, 2.7},
+                {194, 34, 2.8},
+                {32, 94, 2.6},
+                {195, 100, 1.8},
+                {52, 142, 2.5},
+                {96, 171, 2.7},
+                {32, 187, 1.4},
+                {140, 201, 2.6},
+                {272, 24, 1.2},
+                {318, 27, 1.0},
+                {469, 33, 2.6},
+                {283, 122, 2.6},
+                {330, 125, 2.4},
+                {467, 144, 2.8},
+                {399, 171, 1.7},
+                {278, 214, 2.6},
+                {375, 225, 2.7},
+                {316, 247, 2.5}
+        };
+        for (double[] position : positions) {
+            double starX = position[0]
+                    + rnd.nextDouble() * 6 - 3;
+            double starY = position[1]
+                    + rnd.nextDouble() * 6 - 3;
+            double radius = position[2]
+                    * (0.9 + rnd.nextDouble() * 0.2);
+            addStar(starX, starY, radius, false);
+        }
+    }
+
+    private void addStar(double starX,
+                         double starY,
+                         double radius,
+                         boolean large) {
+        SizeInfo glass = getGlassSize();
+        stars.add(new Star(
+                glass.left()
+                        + glass.width() * starX
+                        / REFERENCE_WIDTH,
+                glass.top()
+                        + glass.height() * starY
+                        / REFERENCE_HEIGHT,
+                glass.width() * radius
+                        / REFERENCE_WIDTH,
+                large
+        ));
     }
 
     @Override
@@ -38,7 +102,8 @@ public class Window implements Drawable {
         drawDivider(g, sc);
     }
 
-    private void drawFrame(Graphics2D g, ScreenConverter sc) {
+    private void drawFrame(Graphics2D g,
+                           ScreenConverter sc) {
         g.setColor(frameColor);
         g.fillRect(
                 sc.x(x),
@@ -48,7 +113,8 @@ public class Window implements Drawable {
         );
     }
 
-    private void drawGlass(Graphics2D g, ScreenConverter sc) {
+    private void drawGlass(Graphics2D g,
+                           ScreenConverter sc) {
         SizeInfo glass = getGlassSize();
         g.setColor(glassColor);
         g.fillRect(
@@ -59,7 +125,8 @@ public class Window implements Drawable {
         );
     }
 
-    private void drawView(Graphics2D g, ScreenConverter sc) {
+    private void drawView(Graphics2D g,
+                          ScreenConverter sc) {
         SizeInfo glass = getGlassSize();
         Graphics2D g2d = (Graphics2D) g.create();
         g2d.clipRect(
@@ -68,12 +135,16 @@ public class Window implements Drawable {
                 sc.x(glass.right()) - sc.x(glass.left()),
                 sc.y(glass.bottom()) - sc.y(glass.top())
         );
+        for (Star s : stars) {
+            s.draw(g2d, sc);
+        }
         moon.draw(g2d, sc);
         city.draw(g2d, sc);
         g2d.dispose();
     }
 
-    private void drawDivider(Graphics2D g, ScreenConverter sc) {
+    private void drawDivider(Graphics2D g,
+                             ScreenConverter sc) {
         double dividerX = x + w * 0.459;
         double dividerWidth = w * 0.034;
         SizeInfo glass = getGlassSize();
