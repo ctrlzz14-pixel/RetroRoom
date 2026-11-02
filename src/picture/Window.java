@@ -19,6 +19,8 @@ public class Window implements Drawable {
     private final City city;
     private final Moon moon;
     private final List<Star> stars = new ArrayList<>();
+    private final List<ShootingStar> shootingStars =
+            new ArrayList<>();
     private static final Random rnd = new Random();
     private static final double REFERENCE_WIDTH = 501;
     private static final double REFERENCE_HEIGHT = 405;
@@ -36,6 +38,7 @@ public class Window implements Drawable {
                 glass.width() * 0.180
         );
         generateStars();
+        createShootingStars();
     }
 
     private void generateStars() {
@@ -94,6 +97,44 @@ public class Window implements Drawable {
         ));
     }
 
+    private void createShootingStars() {
+        shootingStars.clear();
+        addShootingStar(
+                92, 121,
+                175, 60,
+                4.2
+        );
+        addShootingStar(
+                304, 192,
+                372, 140,
+                3.8
+        );
+    }
+
+    private void addShootingStar(double starX,
+                                 double starY,
+                                 double tailX,
+                                 double tailY,
+                                 double radius) {
+        SizeInfo glass = getGlassSize();
+        shootingStars.add(new ShootingStar(
+                glass.left()
+                        + glass.width() * starX
+                        / REFERENCE_WIDTH,
+                glass.top()
+                        + glass.height() * starY
+                        / REFERENCE_HEIGHT,
+                glass.left()
+                        + glass.width() * tailX
+                        / REFERENCE_WIDTH,
+                glass.top()
+                        + glass.height() * tailY
+                        / REFERENCE_HEIGHT,
+                glass.width() * radius
+                        / REFERENCE_WIDTH
+        ));
+    }
+
     @Override
     public void draw(Graphics2D g, ScreenConverter sc) {
         drawFrame(g, sc);
@@ -136,6 +177,9 @@ public class Window implements Drawable {
                 sc.y(glass.bottom()) - sc.y(glass.top())
         );
         for (Star s : stars) {
+            s.draw(g2d, sc);
+        }
+        for (ShootingStar s : shootingStars) {
             s.draw(g2d, sc);
         }
         moon.draw(g2d, sc);
