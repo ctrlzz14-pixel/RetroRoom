@@ -16,6 +16,7 @@ public class World implements Drawable {
     private final BedsideTable bedsideTable;
     private final Carpet carpet;
     private final TVStand tvStand;
+    private final TV tv;
     private final List<Book> books = new ArrayList<>();
     private final Plant plant;
 
@@ -53,6 +54,14 @@ public class World implements Drawable {
                 height * 0.652,
                 width * 0.341,
                 height * 0.173
+        );
+        double tvWidth = tvStand.getWidth() * 0.879;
+        double tvHeight = tvStand.getWidth() * 0.540;
+        this.tv = new TV(
+                tvStand.getX() + tvStand.getWidth() * 0.061,
+                tvStand.getTopY() - tvHeight,
+                tvWidth,
+                tvHeight
         );
         this.window = new Window(
                 width * 0.4945,
@@ -125,6 +134,7 @@ public class World implements Drawable {
         carpet.draw(g, sc);
         window.draw(g, sc);
         tvStand.draw(g, sc);
+        tv.draw(g, sc);
         bedsideTable.draw(g, sc);
         for (Book b : books) {
             b.draw(g, sc);
