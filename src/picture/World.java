@@ -20,6 +20,7 @@ public class World implements Drawable {
     private final MarioScene marioScene;
     private final GameConsole gameConsole;
     private final List<Book> books = new ArrayList<>();
+    private final List<Book> tvBooks = new ArrayList<>();
     private final Plant plant;
 
     public World(double width,
@@ -117,6 +118,37 @@ public class World implements Drawable {
                 topBookHeight,
                 new Color(43, 77, 149)
         ));
+        double firstBookWidth = shelf.width() * 0.076;
+        double secondBookWidth = shelf.width() * 0.081;
+        double thirdBookWidth = shelf.width() * 0.076;
+        double firstBookHeight = shelf.height() * 0.806;
+        double secondBookHeight = shelf.height() * 0.860;
+        double thirdBookHeight = shelf.height() * 0.860;
+        double bookX = shelf.left() + shelf.width() * 0.701;
+        tvBooks.add(new Book(
+                bookX,
+                shelf.bottom() - firstBookHeight,
+                firstBookWidth,
+                firstBookHeight,
+                new Color(38, 70, 134),
+                true
+        ));
+        tvBooks.add(new Book(
+                bookX + firstBookWidth,
+                shelf.bottom() - secondBookHeight,
+                secondBookWidth,
+                secondBookHeight,
+                new Color(74, 107, 188),
+                true
+        ));
+        tvBooks.add(new Book(
+                bookX + firstBookWidth + secondBookWidth,
+                shelf.bottom() - thirdBookHeight,
+                thirdBookWidth,
+                thirdBookHeight,
+                new Color(235, 62, 67),
+                true
+        ));
         double plantWidth = tableW * 0.378;
         double plantHeight = tableW * 0.473;
         this.plant = new Plant(
@@ -152,6 +184,9 @@ public class World implements Drawable {
         window.draw(g, sc);
         tvStand.draw(g, sc);
         gameConsole.draw(g, sc);
+        for (Book b : tvBooks) {
+            b.draw(g, sc);
+        }
         tv.draw(g, sc);
         marioScene.draw(g, sc);
         bedsideTable.draw(g, sc);
