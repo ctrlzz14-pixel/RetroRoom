@@ -19,6 +19,7 @@ public class World implements Drawable {
     private final TV tv;
     private final MarioScene marioScene;
     private final GameConsole gameConsole;
+    private final GameController gameController;
     private final List<Book> books = new ArrayList<>();
     private final List<Book> tvBooks = new ArrayList<>();
     private final Plant plant;
@@ -66,6 +67,12 @@ public class World implements Drawable {
                 shelf.bottom() - consoleHeight,
                 consoleWidth,
                 consoleHeight
+        );
+        this.gameController = new GameController(
+                width * 0.227,
+                height * 0.875,
+                width * 0.097,
+                height * 0.053
         );
         double tvWidth = tvStand.getWidth() * 0.879;
         double tvHeight = tvStand.getWidth() * 0.540;
@@ -195,5 +202,6 @@ public class World implements Drawable {
         }
         plant.draw(g, sc);
         bed.draw(g, sc);
+        gameController.draw(g, sc);
     }
 }
