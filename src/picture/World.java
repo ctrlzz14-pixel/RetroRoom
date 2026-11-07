@@ -21,6 +21,7 @@ public class World implements Drawable {
     private final GameConsole gameConsole;
     private final GameController gameController;
     private final Cable cable;
+    private final FloorLamp floorLamp;
     private final List<Book> books = new ArrayList<>();
     private final List<Book> tvBooks = new ArrayList<>();
     private final Plant plant;
@@ -164,6 +165,12 @@ public class World implements Drawable {
                 new Color(235, 62, 67),
                 true
         ));
+        this.floorLamp = new FloorLamp(
+                width * 0.374,
+                height * 0.307,
+                width * 0.114,
+                height * 0.505
+        );
         double plantWidth = tableW * 0.378;
         double plantHeight = tableW * 0.473;
         this.plant = new Plant(
@@ -197,6 +204,7 @@ public class World implements Drawable {
         floor.draw(g, sc);
         carpet.draw(g, sc);
         window.draw(g, sc);
+        floorLamp.draw(g, sc);
         tvStand.draw(g, sc);
         gameConsole.draw(g, sc);
         for (Book b : tvBooks) {
