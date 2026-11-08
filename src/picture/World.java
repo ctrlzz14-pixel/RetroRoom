@@ -22,6 +22,7 @@ public class World implements Drawable {
     private final GameController gameController;
     private final Cable cable;
     private final FloorLamp floorLamp;
+    private final WallShelf wallShelf;
     private final List<Book> books = new ArrayList<>();
     private final List<Book> tvBooks = new ArrayList<>();
     private final Plant plant;
@@ -96,6 +97,12 @@ public class World implements Drawable {
                 tv.getScreenSize().top(),
                 tv.getScreenSize().width(),
                 tv.getScreenSize().height()
+        );
+        this.wallShelf = new WallShelf(
+                width * 0.027,
+                height * 0.176,
+                width * 0.209,
+                height * 0.052
         );
         this.window = new Window(
                 width * 0.4945,
@@ -204,6 +211,7 @@ public class World implements Drawable {
         floor.draw(g, sc);
         carpet.draw(g, sc);
         window.draw(g, sc);
+        wallShelf.draw(g, sc);
         floorLamp.draw(g, sc);
         tvStand.draw(g, sc);
         gameConsole.draw(g, sc);
