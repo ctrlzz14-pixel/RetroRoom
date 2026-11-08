@@ -11,31 +11,48 @@ public class Book implements Drawable {
     private final double h;
     private final Color color;
     private final boolean vertical;
+    private final double angle;
 
     public Book(double x, double y,
                 double w, double h, Color color) {
-        this(x, y, w, h, color, false);
+        this(x, y, w, h, color, false, 0);
     }
 
     public Book(double x, double y,
                 double w, double h, Color color,
                 boolean vertical) {
+        this(x, y, w, h, color, vertical, 0);
+    }
+
+    public Book(double x, double y,
+                double w, double h, Color color,
+                boolean vertical, double angle) {
         this.x = x;
         this.y = y;
         this.w = w;
         this.h = h;
         this.color = color;
         this.vertical = vertical;
+        this.angle = angle;
     }
 
     @Override
     public void draw(Graphics2D g, ScreenConverter sc) {
-        g.setColor(color);
-        if (vertical) {
-            drawVertical(g, sc);
-        } else {
-            drawHorizontal(g, sc);
+        Graphics2D g2d = (Graphics2D) g.create();
+        if (angle != 0) {
+            g2d.rotate(
+                    Math.toRadians(angle),
+                    sc.x(x),
+                    sc.y(y + h)
+            );
         }
+        g2d.setColor(color);
+        if (vertical) {
+            drawVertical(g2d, sc);
+        } else {
+            drawHorizontal(g2d, sc);
+        }
+        g2d.dispose();
     }
 
     private void drawHorizontal(Graphics2D g,

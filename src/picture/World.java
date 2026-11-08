@@ -25,6 +25,7 @@ public class World implements Drawable {
     private final WallShelf wallShelf;
     private final List<Book> books = new ArrayList<>();
     private final List<Book> tvBooks = new ArrayList<>();
+    private final List<Book> shelfBooks = new ArrayList<>();
     private final Plant plant;
 
     public World(double width,
@@ -178,6 +179,42 @@ public class World implements Drawable {
                 width * 0.114,
                 height * 0.505
         );
+        double shelfX = wallShelf.getX();
+        double shelfTop = wallShelf.getTopY();
+        double shelfW = wallShelf.getWidth();
+        shelfBooks.add(new Book(
+                shelfX + shelfW * 0.545,
+                shelfTop - shelfW * 0.287,
+                shelfW * 0.069,
+                shelfW * 0.287,
+                new Color(65, 110, 200),
+                true,
+                -16
+        ));
+        shelfBooks.add(new Book(
+                shelfX + shelfW * 0.069,
+                shelfTop - shelfW * 0.347,
+                shelfW * 0.162,
+                shelfW * 0.347,
+                new Color(53, 85, 143),
+                true
+        ));
+        shelfBooks.add(new Book(
+                shelfX + shelfW * 0.231,
+                shelfTop - shelfW * 0.413,
+                shelfW * 0.132,
+                shelfW * 0.413,
+                new Color(106, 133, 217),
+                true
+        ));
+        shelfBooks.add(new Book(
+                shelfX + shelfW * 0.363,
+                shelfTop - shelfW * 0.363,
+                shelfW * 0.119,
+                shelfW * 0.363,
+                new Color(238, 63, 67),
+                true
+        ));
         double plantWidth = tableW * 0.378;
         double plantHeight = tableW * 0.473;
         this.plant = new Plant(
@@ -212,6 +249,9 @@ public class World implements Drawable {
         carpet.draw(g, sc);
         window.draw(g, sc);
         wallShelf.draw(g, sc);
+        for (Book b : shelfBooks) {
+            b.draw(g, sc);
+        }
         floorLamp.draw(g, sc);
         tvStand.draw(g, sc);
         gameConsole.draw(g, sc);
