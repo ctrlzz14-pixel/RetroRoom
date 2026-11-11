@@ -23,6 +23,7 @@ public class World implements Drawable {
     private final Cable cable;
     private final FloorLamp floorLamp;
     private final WallShelf wallShelf;
+    private final HangingPlant hangingPlant;
     private final List<Book> books = new ArrayList<>();
     private final List<Book> tvBooks = new ArrayList<>();
     private final List<Book> shelfBooks = new ArrayList<>();
@@ -215,6 +216,12 @@ public class World implements Drawable {
                 new Color(238, 63, 67),
                 true
         ));
+        this.hangingPlant = new HangingPlant(
+                shelfX + shelfW * 201 / 303,
+                shelfTop - shelfW * 104 / 303,
+                shelfW * 140 / 303,
+                shelfW * 228 / 303
+        );
         double plantWidth = tableW * 0.378;
         double plantHeight = tableW * 0.473;
         this.plant = new Plant(
@@ -252,6 +259,7 @@ public class World implements Drawable {
         for (Book b : shelfBooks) {
             b.draw(g, sc);
         }
+        hangingPlant.draw(g, sc);
         floorLamp.draw(g, sc);
         tvStand.draw(g, sc);
         gameConsole.draw(g, sc);
