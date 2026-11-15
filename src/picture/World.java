@@ -27,6 +27,7 @@ public class World implements Drawable {
     private final MountainPicture mountainPicture;
     private final CatPicture catPicture;
     private final PlanetPoster planetPoster;
+    private final Cat cat;
     private final List<Book> books = new ArrayList<>();
     private final List<Book> tvBooks = new ArrayList<>();
     private final List<Book> shelfBooks = new ArrayList<>();
@@ -243,6 +244,12 @@ public class World implements Drawable {
                 width * 0.131,
                 height * 0.195
         );
+        this.cat = new Cat(
+                width * 0.457,
+                height * 0.810,
+                width * 0.156,
+                height * 0.119
+        );
         double plantWidth = tableW * 0.378;
         double plantHeight = tableW * 0.473;
         this.plant = new Plant(
@@ -300,5 +307,6 @@ public class World implements Drawable {
         bed.draw(g, sc);
         cable.draw(g, sc);
         gameController.draw(g, sc);
+        cat.draw(g, sc);
     }
 }
