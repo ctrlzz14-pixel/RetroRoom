@@ -7,14 +7,24 @@ import picture.World;
 import utils.ScreenConverter;
 import utils.ScreenConverterSimpleImpl;
 import utils.SizeInfo;
+import picture.Updatable;
+import utils.UpdateManager;
 
 public class DrawPanel extends JPanel {
     private static final Color BACKGROUND_COLOR = new Color(20, 20, 28);
     private final World world;
+    private final UpdateManager um;
 
     public DrawPanel(World world) {
         this.world = world;
         this.setBackground(BACKGROUND_COLOR);
+        um = new UpdateManager(40, new Updatable() {
+            @Override
+            public void update(double dt) {
+                world.update(dt);
+                repaint();
+            }
+        });
     }
 
     @Override
@@ -47,5 +57,17 @@ public class DrawPanel extends JPanel {
         } finally {
             g.dispose();
         }
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        um.start();
+    }
+
+    @Override
+    public void removeNotify() {
+        um.stop();
+        super.removeNotify();
     }
 }

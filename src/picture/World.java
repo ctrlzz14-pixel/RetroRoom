@@ -6,7 +6,7 @@ import java.util.List;
 import utils.ScreenConverter;
 import utils.SizeInfo;
 
-public class World implements Drawable {
+public class World implements Drawable, Updatable {
     private final double width;
     private final double height;
     private final Wall wall;
@@ -315,5 +315,9 @@ public class World implements Drawable {
         gameController.draw(g, sc);
         cat.draw(g, sc);
         yarnBall.draw(g, sc);
+    }
+
+    @Override
+    public void update(double dt) {
     }
 }
