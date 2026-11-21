@@ -319,5 +319,6 @@ public class World implements Drawable, Updatable {
 
     @Override
     public void update(double dt) {
+        window.update(dt);
     }
 }

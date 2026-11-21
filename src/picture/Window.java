@@ -7,7 +7,7 @@ import java.util.Random;
 import utils.ScreenConverter;
 import utils.SizeInfo;
 
-public class Window implements Drawable {
+public class Window implements Drawable, Updatable {
     private final double x;
     private final double y;
     private final double w;
@@ -209,5 +209,12 @@ public class Window implements Drawable {
                 w - 2 * frameWidth,
                 h - 2 * frameWidth
         );
+    }
+
+    @Override
+    public void update(double dt) {
+        for (Star s : stars) {
+            s.update(dt);
+        }
     }
 }

@@ -3,13 +3,18 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.GeneralPath;
 import utils.ScreenConverter;
+import java.awt.AlphaComposite;
 
-public class Star implements Drawable {
+public class Star implements Drawable, Updatable {
     private final double x;
     private final double y;
     private final double radius;
     private final boolean large;
     private final Color color = new Color(254, 234, 178);
+    private double phase = Math.random() * 2 * Math.PI;
+    private final double twinkleSpeed =
+            0.8 + Math.random() * 1.2;
+    private float alpha = 1.0f;
 
     public Star(double x, double y,
                 double radius, boolean large) {
@@ -21,6 +26,16 @@ public class Star implements Drawable {
 
     @Override
     public void draw(Graphics2D g, ScreenConverter sc) {
+        Graphics2D g2d = (Graphics2D) g.create();
+        g2d.setComposite(AlphaComposite.getInstance(
+                AlphaComposite.SRC_OVER,
+                alpha
+        ));
+        drawStar(g2d, sc);
+        g2d.dispose();
+    }
+
+    private void drawStar(Graphics2D g, ScreenConverter sc) {
         g.setColor(color);
         if (large) {
             drawLargeStar(g, sc);
@@ -74,5 +89,12 @@ public class Star implements Drawable {
         );
         star.closePath();
         g.fill(star);
+    }
+
+    @Override
+    public void update(double dt) {
+        phase += twinkleSpeed * dt;
+        phase %= 2 * Math.PI;
+        alpha = (float) (0.775 + 0.225 * Math.sin(phase));
     }
 }
