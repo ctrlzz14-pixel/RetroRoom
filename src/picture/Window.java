@@ -39,6 +39,9 @@ public class Window implements Drawable, Updatable {
         );
         generateStars();
         createShootingStars();
+        for (ShootingStar s : shootingStars) {
+            s.configureFlight(getGlassSize());
+        }
     }
 
     private void generateStars() {
@@ -214,6 +217,9 @@ public class Window implements Drawable, Updatable {
     @Override
     public void update(double dt) {
         for (Star s : stars) {
+            s.update(dt);
+        }
+        for (ShootingStar s : shootingStars) {
             s.update(dt);
         }
     }
