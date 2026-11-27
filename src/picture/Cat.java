@@ -5,7 +5,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.GeneralPath;
 import utils.ScreenConverter;
 
-public class Cat implements Drawable {
+public class Cat implements Drawable, Updatable {
     private final double x;
     private final double y;
     private final double w;
@@ -18,6 +18,10 @@ public class Cat implements Drawable {
             new Color(65, 75, 102);
     private final Color faceColor =
             new Color(100, 112, 141);
+    private double breathPhase = 0;
+    private double breathOffset = 0;
+    private final double breathPeriod = 3.0;
+    private final double breathAmplitude = 16.0;
 
     public Cat(double x, double y, double w, double h) {
         this.x = x;
@@ -44,14 +48,20 @@ public class Cat implements Drawable {
                 py(sc, 71)
         );
         body.curveTo(
-                px(sc, 215), py(sc, 17),
-                px(sc, 300), py(sc, 11),
-                px(sc, 362), py(sc, 47)
+                px(sc, 215),
+                py(sc, 17 - breathOffset),
+                px(sc, 300),
+                py(sc, 11 - breathOffset),
+                px(sc, 362),
+                py(sc, 47 - breathOffset * 0.65)
         );
         body.curveTo(
-                px(sc, 426), py(sc, 79),
-                px(sc, 450), py(sc, 126),
-                px(sc, 449), py(sc, 177)
+                px(sc, 426),
+                py(sc, 79 - breathOffset * 0.4),
+                px(sc, 450),
+                py(sc, 126),
+                px(sc, 449),
+                py(sc, 177)
         );
         body.curveTo(
                 px(sc, 449), py(sc, 226),
@@ -291,5 +301,13 @@ public class Cat implements Drawable {
 
     private int py(ScreenConverter sc, double value) {
         return sc.y(y + h * value / REFERENCE_HEIGHT);
+    }
+
+    @Override
+    public void update(double dt) {
+        breathPhase += 2 * Math.PI * dt / breathPeriod;
+        breathPhase %= 2 * Math.PI;
+        breathOffset = breathAmplitude
+                * (1 - Math.cos(breathPhase)) / 2;
     }
 }

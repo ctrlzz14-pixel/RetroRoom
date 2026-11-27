@@ -321,5 +321,6 @@ public class World implements Drawable, Updatable {
     public void update(double dt) {
         window.update(dt);
         marioScene.update(dt);
+        cat.update(dt);
     }
 }
