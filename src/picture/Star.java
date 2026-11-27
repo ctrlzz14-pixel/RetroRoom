@@ -95,6 +95,6 @@ public class Star implements Drawable, Updatable {
     public void update(double dt) {
         phase += twinkleSpeed * dt;
         phase %= 2 * Math.PI;
-        alpha = (float) (0.775 + 0.225 * Math.sin(phase));
+        alpha = (float) (0.6 + 0.4 * Math.sin(phase));
     }
 }
