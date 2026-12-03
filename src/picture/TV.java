@@ -4,6 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.GeneralPath;
 import utils.ScreenConverter;
 import utils.SizeInfo;
+import java.awt.geom.Ellipse2D;
 
 public class TV implements Drawable {
     private final double x;
@@ -20,6 +21,11 @@ public class TV implements Drawable {
             new Color(187, 178, 207);
     private final Color speakerColor =
             new Color(24, 34, 60);
+    private boolean on = true;
+    private final Color offScreenColor =
+            new Color(19, 28, 48);
+    private final Color offButtonColor =
+            new Color(119, 117, 142);
 
     public TV(double x, double y, double w, double h) {
         this.x = x;
@@ -90,9 +96,10 @@ public class TV implements Drawable {
         );
     }
 
-    private void drawScreen(Graphics2D g, ScreenConverter sc) {
+    private void drawScreen(Graphics2D g,
+                            ScreenConverter sc) {
         SizeInfo screen = getScreenSize();
-        g.setColor(screenColor);
+        g.setColor(on ? screenColor : offScreenColor);
         g.fillRoundRect(
                 sc.x(screen.left()),
                 sc.y(screen.top()),
@@ -103,21 +110,59 @@ public class TV implements Drawable {
         );
     }
 
-    private void drawButtons(Graphics2D g, ScreenConverter sc) {
+    private SizeInfo getButtonSize(int index) {
         double diameter = w * 0.062;
-        double buttonX = x + w * 0.899 - diameter / 2;
-        g.setColor(buttonColor);
+        double buttonX = x + w * 0.899
+                - diameter / 2;
+        double buttonY = y + h * 0.184
+                + index * h * 0.157
+                - diameter / 2;
+        return SizeInfo.bySize(
+                buttonX,
+                buttonY,
+                diameter,
+                diameter
+        );
+    }
+
+    private void drawButtons(Graphics2D g,
+                             ScreenConverter sc) {
         for (int i = 0; i < 2; i++) {
-            double buttonY = y + h * 0.184
-                    + i * h * 0.157
-                    - diameter / 2;
+            SizeInfo button = getButtonSize(i);
+            if (i == 0 && !on) {
+                g.setColor(offButtonColor);
+            } else {
+                g.setColor(buttonColor);
+            }
             g.fillOval(
-                    sc.x(buttonX),
-                    sc.y(buttonY),
-                    sc.d(diameter),
-                    sc.d(diameter)
+                    sc.x(button.left()),
+                    sc.y(button.top()),
+                    sc.d(button.width()),
+                    sc.d(button.height())
             );
         }
+    }
+
+    public boolean containsPowerButton(
+            int mouseX,
+            int mouseY,
+            ScreenConverter sc) {
+        SizeInfo button = getButtonSize(0);
+        Ellipse2D powerButton = new Ellipse2D.Double(
+                sc.x(button.left()),
+                sc.y(button.top()),
+                sc.d(button.width()),
+                sc.d(button.height())
+        );
+        return powerButton.contains(mouseX, mouseY);
+    }
+
+    public boolean isOn() {
+        return on;
+    }
+
+    public void toggle() {
+        on = !on;
     }
 
     private void drawSpeaker(Graphics2D g, ScreenConverter sc) {

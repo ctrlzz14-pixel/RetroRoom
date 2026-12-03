@@ -304,7 +304,9 @@ public class World implements Drawable, Updatable {
             b.draw(g, sc);
         }
         tv.draw(g, sc);
-        marioScene.draw(g, sc);
+        if (tv.isOn()) {
+            marioScene.draw(g, sc);
+        }
         bedsideTable.draw(g, sc);
         for (Book b : books) {
             b.draw(g, sc);
@@ -320,7 +322,17 @@ public class World implements Drawable, Updatable {
     @Override
     public void update(double dt) {
         window.update(dt);
-        marioScene.update(dt);
+        if (tv.isOn()) {
+            marioScene.update(dt);
+        }
         cat.update(dt);
+    }
+
+    public void handleClick(int mouseX,
+                            int mouseY,
+                            ScreenConverter sc) {
+        if (tv.containsPowerButton(mouseX, mouseY, sc)) {
+            tv.toggle();
+        }
     }
 }

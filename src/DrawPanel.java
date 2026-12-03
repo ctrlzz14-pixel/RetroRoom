@@ -2,16 +2,20 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 import picture.World;
+import picture.Updatable;
 import utils.ScreenConverter;
 import utils.ScreenConverterSimpleImpl;
 import utils.SizeInfo;
-import picture.Updatable;
 import utils.UpdateManager;
 
 public class DrawPanel extends JPanel {
-    private static final Color BACKGROUND_COLOR = new Color(20, 20, 28);
+    private static final Color BACKGROUND_COLOR =
+            new Color(20, 20, 28);
     private final World world;
     private final UpdateManager um;
 
@@ -25,6 +29,34 @@ public class DrawPanel extends JPanel {
                 repaint();
             }
         });
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (!SwingUtilities.isLeftMouseButton(e)) {
+                    return;
+                }
+                if (getWidth() <= 0 || getHeight() <= 0) {
+                    return;
+                }
+                ScreenConverter sc =
+                        createScreenConverter();
+                world.handleClick(
+                        e.getX(),
+                        e.getY(),
+                        sc
+                );
+                repaint();
+            }
+        });
+    }
+
+    private ScreenConverter createScreenConverter() {
+        return new ScreenConverterSimpleImpl(
+                world.getWidth(),
+                world.getHeight(),
+                getWidth(),
+                getHeight()
+        );
     }
 
     @Override
@@ -40,18 +72,15 @@ public class DrawPanel extends JPanel {
                     RenderingHints.VALUE_ANTIALIAS_ON
             );
             ScreenConverter sc =
-                    new ScreenConverterSimpleImpl(
-                            world.getWidth(),
-                            world.getHeight(),
-                            getWidth(),
-                            getHeight()
-                    );
+                    createScreenConverter();
             SizeInfo size = world.getSize();
             g.clipRect(
                     sc.x(size.left()),
                     sc.y(size.top()),
-                    sc.x(size.right()) - sc.x(size.left()),
-                    sc.y(size.bottom()) - sc.y(size.top())
+                    sc.x(size.right())
+                            - sc.x(size.left()),
+                    sc.y(size.bottom())
+                            - sc.y(size.top())
             );
             world.draw(g, sc);
         } finally {
