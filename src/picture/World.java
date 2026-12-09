@@ -333,6 +333,9 @@ public class World implements Drawable, Updatable {
                             ScreenConverter sc) {
         if (tv.containsPowerButton(mouseX, mouseY, sc)) {
             tv.toggle();
+        } else if (floorLamp.containsShade(
+                mouseX, mouseY, sc)) {
+            floorLamp.toggle();
         }
     }
 }

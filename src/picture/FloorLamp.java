@@ -3,6 +3,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.GeneralPath;
 import utils.ScreenConverter;
+import java.awt.geom.Ellipse2D;
 
 public class FloorLamp implements Drawable {
     private final double x;
@@ -17,6 +18,11 @@ public class FloorLamp implements Drawable {
             new Color(32, 44, 74);
     private final Color baseColor =
             new Color(32, 45, 76);
+    private boolean on = true;
+    private final Color offShadeColor =
+            new Color(174, 101, 65);
+    private final Color offLightColor =
+            new Color(119, 80, 61);
 
     public FloorLamp(double x, double y,
                      double w, double h) {
@@ -34,9 +40,7 @@ public class FloorLamp implements Drawable {
         drawBase(g, sc);
     }
 
-    private void drawShade(Graphics2D g,
-                           ScreenConverter sc) {
-        g.setColor(shadeColor);
+    private GeneralPath createShade(ScreenConverter sc) {
         GeneralPath shade = new GeneralPath();
         shade.moveTo(
                 sc.x(x),
@@ -59,12 +63,18 @@ public class FloorLamp implements Drawable {
                 sc.y(y + h * 0.240)
         );
         shade.closePath();
-        g.fill(shade);
+        return shade;
+    }
+
+    private void drawShade(Graphics2D g,
+                           ScreenConverter sc) {
+        g.setColor(on ? shadeColor : offShadeColor);
+        g.fill(createShade(sc));
     }
 
     private void drawShadeBottom(Graphics2D g,
                                  ScreenConverter sc) {
-        g.setColor(lightColor);
+        g.setColor(on ? lightColor : offLightColor);
         g.fillOval(
                 sc.x(x),
                 sc.y(y + h * 0.217),
@@ -138,5 +148,28 @@ public class FloorLamp implements Drawable {
         );
         base.closePath();
         g.fill(base);
+    }
+
+    public boolean containsShade(
+            int mouseX,
+            int mouseY,
+            ScreenConverter sc) {
+        GeneralPath shade = createShade(sc);
+        Ellipse2D shadeBottom = new Ellipse2D.Double(
+                sc.x(x),
+                sc.y(y + h * 0.217),
+                sc.d(w),
+                sc.d(h * 0.048)
+        );
+        return shade.contains(mouseX, mouseY)
+                || shadeBottom.contains(mouseX, mouseY);
+    }
+
+    public boolean isOn() {
+        return on;
+    }
+
+    public void toggle() {
+        on = !on;
     }
 }
