@@ -288,6 +288,7 @@ public class World implements Drawable, Updatable {
         wall.draw(g, sc);
         floor.draw(g, sc);
         carpet.draw(g, sc);
+        floorLamp.drawLight(g, sc);
         window.draw(g, sc);
         mountainPicture.draw(g, sc);
         catPicture.draw(g, sc);

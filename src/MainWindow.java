@@ -1,6 +1,7 @@
 import java.awt.Color;
 import java.awt.HeadlessException;
 import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 import picture.World;
 
 public class MainWindow extends JFrame {
@@ -27,5 +28,17 @@ public class MainWindow extends JFrame {
         );
         panel = new DrawPanel(world);
         this.add(panel);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            MainWindow window = new MainWindow();
+            window.setDefaultCloseOperation(
+                    JFrame.DISPOSE_ON_CLOSE
+            );
+            window.setSize(960, 720);
+            window.setLocationRelativeTo(null);
+            window.setVisible(true);
+        });
     }
 }

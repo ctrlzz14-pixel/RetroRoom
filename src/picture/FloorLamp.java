@@ -4,6 +4,8 @@ import java.awt.Graphics2D;
 import java.awt.geom.GeneralPath;
 import utils.ScreenConverter;
 import java.awt.geom.Ellipse2D;
+import java.awt.RadialGradientPaint;
+import java.awt.geom.Point2D;
 
 public class FloorLamp implements Drawable {
     private final double x;
@@ -23,6 +25,15 @@ public class FloorLamp implements Drawable {
             new Color(174, 101, 65);
     private final Color offLightColor =
             new Color(119, 80, 61);
+    private final double glowRadius = 0.88;
+    private final Color glowCenterColor =
+            new Color(255, 193, 122, 64);
+    private final Color glowMiddleColor =
+            new Color(255, 186, 114, 40);
+    private final Color glowEdgeColor =
+            new Color(255, 180, 102, 13);
+    private final Color glowTransparentColor =
+            new Color(255, 180, 102, 0);
 
     public FloorLamp(double x, double y,
                      double w, double h) {
@@ -171,5 +182,52 @@ public class FloorLamp implements Drawable {
 
     public void toggle() {
         on = !on;
+    }
+
+    public void drawLight(Graphics2D g,
+                          ScreenConverter sc) {
+        if (!on) {
+            return;
+        }
+        Graphics2D g2d = (Graphics2D) g.create();
+        try {
+            int centerX = sc.x(x + w * 0.5);
+            int centerY = sc.y(y + h * 0.30);
+            float radius = Math.max(
+                    1,
+                    sc.d(h * glowRadius)
+            );
+            float[] fractions = {
+                    0.0f,
+                    0.4f,
+                    0.75f,
+                    1.0f
+            };
+            Color[] colors = {
+                    glowCenterColor,
+                    glowMiddleColor,
+                    glowEdgeColor,
+                    glowTransparentColor
+            };
+            RadialGradientPaint gradient =
+                    new RadialGradientPaint(
+                            new Point2D.Float(
+                                    centerX,
+                                    centerY
+                            ),
+                            radius,
+                            fractions,
+                            colors
+                    );
+            g2d.setPaint(gradient);
+            g2d.fill(new Ellipse2D.Float(
+                    centerX - radius,
+                    centerY - radius,
+                    radius * 2,
+                    radius * 2
+            ));
+        } finally {
+            g2d.dispose();
+        }
     }
 }
